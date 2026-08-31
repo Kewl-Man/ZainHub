@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZainHub Reimagined</title>
+    <style>
+        :root {
+            --bg-color: #05050a;
+            --card-bg: rgba(18, 18, 30, 0.4);
+            --accent-purple: #9b59b6;
+            --accent-glow: rgba(155, 89, 182, 0.6);
+            --text-main: #f0f0f5;
+            --text-muted: #a0a0b5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Animated Background Elements */
+        .bg-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(100px);
+            z-index: -1;
+            animation: orbMove 15s infinite alternate ease-in-out;
+        }
+        .orb-1 {
+            top: -10%; left: -10%; width: 500px; height: 500px;
+            background: rgba(155, 89, 182, 0.15);
+        }
+        .orb-2 {
+            bottom: -20%; right: -10%; width: 600px; height: 600px;
+            background: rgba(75, 0, 130, 0.2);
+            animation-delay: -5s;
+        }
+
+        @keyframes orbMove {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(100px, 150px) scale(1.2); }
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .img-container {
+            position: relative;
+            max-width: 1000px;
+            width: 100%;
+            animation: float 6s ease-in-out infinite;
+            /* Creates the sick fade into the background */
+            -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 70%, rgba(0,0,0,0) 100%);
+            mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 70%, rgba(0,0,0,0) 100%);
+        }
+
+        .announcement-img {
+            width: 100%;
+            border-radius: 12px;
+            filter: drop-shadow(0 0 30px var(--accent-glow));
+            transition: filter 0.3s ease;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .scroll-hint {
+            margin-top: 1rem;
+            color: #fff;
+            font-size: 1rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: bold;
+            text-shadow: 0 0 10px var(--accent-purple);
+            animation: bounce 2s infinite cubic-bezier(0.28, 0.84, 0.42, 1);
+            opacity: 0.8;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .scroll-hint:hover {
+            opacity: 1;
+            text-shadow: 0 0 20px #fff;
+            transform: scale(1.1);
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-15px); }
+            60% { transform: translateY(-7px); }
+        }
+
+        /* Content / Plan Section */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2rem 2rem 5rem 2rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        section {
+            background: rgba(25, 25, 45, 0.3);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 3.5rem;
+            margin-bottom: 4rem;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+            opacity: 0; /* For scroll animation */
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, #fff, #d2b4de, var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        p {
+            font-size: 1.15rem;
+            line-height: 1.7;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2.5rem;
+        }
+
+        .card {
+            background: linear-gradient(135deg, rgba(30, 30, 50, 0.6), rgba(20, 20, 35, 0.8));
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 16px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            /* JS will handle the 3D tilt transform */
+            transition: box-shadow 0.3s ease, border-color 0.3s ease;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -150%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: skewX(-25deg);
+            transition: all 0.6s ease;
+        }
+
+        .card:hover::before {
+            left: 150%;
+        }
+
+        .card:hover {
+            box-shadow: 0 20px 40px rgba(155, 89, 182, 0.4);
+            border-color: rgba(155, 89, 182, 0.8);
+            z-index: 2;
+        }
+
+        .card h3 {
+            color: #fff;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+            transition: color 0.3s;
+        }
+
+        .card:hover h3 {
+            color: #d2b4de;
+        }
+
+        .more-apps-card {
+            grid-column: 1 / -1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            background: linear-gradient(135deg, rgba(155, 89, 182, 0.1), rgba(20, 20, 35, 0.8));
+            border: 1px solid rgba(155, 89, 182, 0.3);
+        }
+
+        .more-apps-card p {
+            margin-bottom: 0;
+            font-size: 1.3rem;
+            color: #fff;
+        }
+
+        .app-logos {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .app-logos img {
+            height: 45px;
+            width: auto;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            background: #000;
+        }
+
+        .app-logos img:hover {
+            transform: translateY(-8px) scale(1.15) rotate(5deg);
+            box-shadow: 0 10px 20px var(--accent-glow);
+            border-color: #fff;
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-muted);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 1rem;
+            background: rgba(0,0,0,0.5);
+        }
+        
+        .glow-text {
+            color: #fff;
+            text-shadow: 0 0 15px var(--accent-purple);
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+
+    <header class="hero">
+        <div class="img-container">
+            <img src="https://i.8upload.com/image/b8cb11dd4d26c49f/zainhub-reimagined-announcement.png" alt="ZainHub Reimagined Announcement" class="announcement-img">
+        </div>
+        <div class="scroll-hint" onclick="document.getElementById('start').scrollIntoView({behavior: 'smooth'})">
+            ↓ Scroll to see the master plan ↓
+        </div>
+    </header>
+
+    <main class="container" id="start">
+        <section>
+            <h2>The Comeback Story</h2>
+            <p>
+                Back in 6th grade at Borchardt Elementary, ZainHub was the go-to network for memes, custom tools, and games. Built cheaply on Google Sites 😭, but it was still crazy good for it's time.
+            </p>
+            <p>
+                I thought it was long-gone, and got deleted 💔. But miraculously, it survived! But now that Zain is more big brain 🥹, we need an upgrade. Welcome to <span class="glow-text">ZainHub: Reimagined (V2)</span> Coming Soon...
+            </p>
+        </section>
+
+        <section>
+            <h2>What’s Getting Upgraded?</h2>
+            <div class="grid">
+                <div class="card tilt">
+                    <h3>BigBrainZain.com</h3>
+                    <p>We're planning a smoother, and faster UI, featuring more games then before, and more features. ✌️</p>
+                </div>
+                <div class="card tilt">
+                    <h3>ZainGPT</h3>
+                    <p>Upgraded with modern UI, featuring faster interactions, more features, and an even smarter Zain to help you with all your homework. 🤧</p>
+                </div>
+                <div class="card tilt">
+                    <h3>ZainMemes</h3>
+                    <p>Rebuilt using modern meme interface, and i'm planning to add a comment and like feature too!</p>
+                </div>
+                <div class="card tilt">
+                    <h3>ZainFlix</h3>
+                    <p>I honestly don't know what to change on here no one uses it 🥹</p>
+                </div>
+                <div class="card tilt">
+                    <h3>ZainTimes</h3>
+                    <p>Since i'm not with you guys, Y'ALL ARE IN CHARGE OF THIS PLEASE MAKE GOOD NEWS.</p>
+                </div>
+                <div class="card tilt more-apps-card">
+                    <p><strong>And more apps coming soon...</strong></p>
+                    <div class="app-logos">
+                        <img src="https://i.8upload.com/thumbnail/87b40369bfa888bc/zainchat-logo.png" alt="ZainChat Logo">
+                        <img src="https://i.8upload.com/thumbnail/67637d46f6c9d09c/zainmazon-logo.png" alt="ZainMazon Logo">
+                        <img src="https://i.8upload.com/thumbnail/b3ef65db896b8831/zaintube-logo.png" alt="Zaintube Logo">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>The Mission</h2>
+            <p>
+                Once the code is finalized and hosted, <span class="glow-text">ZAIHUB FINNA BE LIT 🔥</span>
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        &copy; 2026 ZainHub Reimagined Team. (aka just me 😝)
+    </footer>
+
+    <script>
+        // 1. Scroll Fade-In Animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // 2. 3D Tilt Effect for Cards
+        const cards = document.querySelectorAll('.tilt');
+        
+        cards.forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left; // x position within the element
+                const y = e.clientY - rect.top;  // y position within the element
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                // Calculate rotation based on mouse position
+                const rotateX = ((y - centerY) / centerY) * -10; // Max 10 deg rotation
+                const rotateY = ((x - centerX) / centerX) * 10;
+                
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+                card.style.transition = 'none'; // Remove transition during hover for instant response
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = `perspective(1000px) rotateX(0) rotateY(0) scale3d(1, 1, 1)`;
+                card.style.transition = 'transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1)'; // Snap back smoothly
+            });
+            
+            // Initial transition setup for when mouse leaves
+            card.style.transition = 'transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1)';
+        });
+    </script>
+</body>
+</html>
